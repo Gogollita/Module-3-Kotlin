@@ -4,8 +4,13 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import kotlinx.serialization.Serializable
 
-enum class Screen { Home, Profile } //список экранов, на которые будем переключаться
+@Serializable
+object ProfileRoute
+
+@Serializable
+object HomeRoute //список экранов, на которые будем переключаться
 
 @Composable
 fun AppNavigation() {
@@ -13,14 +18,14 @@ fun AppNavigation() {
 
     NavHost( //показывает текущий экран
         navController = navController,
-        startDestination = Screen.Profile.name      // с какого экрана начинаем
+        startDestination = ProfileRoute      // с какого экрана начинаем
     ) {
-        composable(Screen.Profile.name) { //route адрес маршрута к экрану
+        composable<ProfileRoute> { //route адрес маршрута к экрану
             ProfileScreen(
-                onNextClick = { navController.navigate(Screen.Profile.name) }
+                onNextClick = { navController.navigate(HomeRoute) }
             )
         }
-        composable(Screen.Home.name) {
+        composable<HomeRoute> {
             HomeScreen(
                 onBackClick = { navController.popBackStack() }
             )

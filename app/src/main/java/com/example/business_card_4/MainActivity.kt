@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
                     //.windowInsetsPadding(WindowInsets.safeDrawing)
                 )
                 {
-                    ProfileScreen(onNextClick = {})
+                    AppNavigation()
                     Log.d("MainActivity", "onCreate")
                 }
             }

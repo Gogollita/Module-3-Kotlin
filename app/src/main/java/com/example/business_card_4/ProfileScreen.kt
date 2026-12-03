@@ -163,7 +163,7 @@ fun ProfileScreen(
             ProfileCard(modifier = Modifier.align(alignment = Alignment.Center))
         }
         FilledIconButton(
-            onClick = { profileViewModel.addCount() },
+            onClick = onNextClick,
             modifier = Modifier
                 .padding(8.dp)
                 .size(56.dp)
