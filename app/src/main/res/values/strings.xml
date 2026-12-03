@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Business_card_4</string>
+    <string name="username">Gogolita</string>
+    <string name="user_description">Pixel art beginner, who likes kittens and wants to become one.</string>
+    <string name="hashtag_1">#PixelArt</string>
+    <string name="hashtag_2">#Kotlin</string>
+</resources>

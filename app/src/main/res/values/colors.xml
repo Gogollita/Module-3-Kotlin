@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#FF8BD944</color>
+    <color name="secondary">#FF879977</color>
+    <color name="tertiary">#FF5782FF</color>
+    <color name="error">#FFFF544B</color>
+    <color name="background">#FF1E232A</color>
+    <color name="surface">#FF1E232A</color>
+    <color name="onSurface">#FFEDEDED</color>
+    <color name="onSurfaceVariant">#FF8D8D8D</color>
+    <color name="hashtagBackground">#408D8D8D</color>
+</resources>
