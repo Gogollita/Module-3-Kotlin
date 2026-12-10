@@ -7,9 +7,13 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.ui.Modifier
+import com.example.business_card_4.navigation.AppNavigation
 import com.example.business_card_4.ui.theme.Business_card_4Theme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint //точка входа для Hilt
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

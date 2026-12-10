@@ -1,4 +1,4 @@
-package com.example.business_card_4
+package com.example.business_card_4.presentation.ui.screen
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -10,10 +10,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -26,25 +26,23 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.business_card_4.R
+import com.example.business_card_4.domain.model.TodoItem
+import com.example.business_card_4.presentation.viewmodel.TodoViewModel
 import com.example.business_card_4.ui.theme.Business_card_4Theme
-
-data class Task(val title: String, val tag: String, val done: Boolean)
-
-private val tasks = listOf(
-    Task("Read 20 pages of a book", "Study", false),
-    Task("Drink 2 liters of water", "Health", true),
-    Task("Go for a walk", "Health", false),
-    Task("Finish the project draft", "Work", false),
-    Task("Plan next week", "Personal", false),
-    Task("Clean your desk", "Home", true),
-)
+import com.example.business_card_4.ui.theme.background
 
 @Composable
 fun HomeScreen(
-    onBackClick: () -> Unit,
+    onNextClick: (Int) -> Unit,
+    todoViewModel: TodoViewModel = hiltViewModel(),
     modifier: Modifier = Modifier
 ) {
-    val doneCount = tasks.count { it.done }
+
+    val state by todoViewModel.todos.collectAsState() //экран будет автоматически обновляться при изменении данных
 
     Column(
         modifier = modifier
@@ -59,8 +57,7 @@ fun HomeScreen(
                 contentDescription = null,
                 modifier = Modifier
                     .size(56.dp)
-                    .clip(CircleShape)
-                    .clickable { onBackClick() }     // переход
+                    .clip(CircleShape)   // переход
             )
             Spacer(modifier = Modifier.width(12.dp))
             Column {
@@ -87,14 +84,20 @@ fun HomeScreen(
                 color = colorResource(R.color.onSurface)
             )
             Text(
-                "$doneCount / ${tasks.size}",
+                "${state.doneCount} / ${state.todos.size}",
                 color = colorResource(R.color.onSurface),
                 fontSize = 36.sp,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(8.dp))
             LinearProgressIndicator(
-                progress = { doneCount / tasks.size.toFloat() },
+                progress = {
+                    if (state.todos.isNotEmpty()) {
+                        state.doneCount.toFloat() / state.todos.size.toFloat()
+                    } else {
+                        0f
+                    }
+                },
                 color = colorResource(R.color.onSurface),
                 trackColor = colorResource(R.color.secondary),
                 modifier = Modifier
@@ -108,32 +111,38 @@ fun HomeScreen(
 
         // 3. Список задач
         LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(tasks) { task -> TaskItem(task) }
+            items(items = state.todos, key = {it.id}) { task ->
+                TaskItem(task, onToggle = { todoViewModel.toggleTodo(id = task.id) }, onItemClick = { onNextClick(task.id) })
+            }
         }
     }
 }
 
 @Composable
-private fun TaskItem(task: Task) {
+private fun TaskItem(
+    task: TodoItem,
+    onToggle: () -> Unit,
+    onItemClick: (Int) -> Unit
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(Color(0xFF232932))
+            .background(colorResource(R.color.background))
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Checkbox(checked = task.done, onCheckedChange = null)
+        Checkbox(checked = task.isCompleted, onCheckedChange = { onToggle() } )
         Spacer(modifier = Modifier.width(8.dp))
-        Column {
+        Column(modifier = Modifier.clickable{ onItemClick(task.id) }) {
             Text(
                 text = task.title,
-                color = Color(0xFFEDEDED),
-                textDecoration = if (task.done)
+                color = colorResource(R.color.onSurface),
+                textDecoration = if (task.isCompleted)
                     TextDecoration.LineThrough
                 else null
             )
-            Text(task.tag, color = Color(0xFF8D8D8D), fontSize = 14.sp)
+            Text(task.description, color = Color(0xFF8D8D8D), fontSize = 14.sp)
         }
     }
 }
@@ -142,6 +151,6 @@ private fun TaskItem(task: Task) {
 @Composable
 fun HomeScreenPreview() {
     Business_card_4Theme {
-        HomeScreen(onBackClick = {})
+        HomeScreen(onNextClick = {})
     }
 }
