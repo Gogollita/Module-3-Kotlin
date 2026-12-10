@@ -24,7 +24,7 @@ class TodoDetailViewModel @Inject constructor(
     val todo: StateFlow<TodoDetailState> = _todo.asStateFlow() //asStateFlow делает только для чтения
 
     init {
-        val route = savedStateHandle.toRoute<DetailRoute>()
+        val route = savedStateHandle.toRoute<DetailRoute>() //позволяет класть аргументы при навигации
         getTodo(route.taskId)
     }
 

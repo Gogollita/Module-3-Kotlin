@@ -17,7 +17,6 @@ import com.example.business_card_4.ui.theme.Business_card_4Theme
 @Composable
 fun AdaptiveApp(
     windowSize: WindowWidthSizeClass,
-    modifier: Modifier = Modifier,
 ) {
     when (windowSize) {
         WindowWidthSizeClass.Compact -> {

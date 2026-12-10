@@ -1,5 +1,6 @@
 package com.example.business_card_4.presentation.ui.screen
 
+import android.content.res.Configuration
 import android.widget.Space
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -24,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -49,6 +51,13 @@ fun DetailScreen(
 
     val state by todoDetailViewModel.todo.collectAsState() //экран будет автоматически обновляться при изменении данных
 
+    val configuration = LocalConfiguration.current
+
+    val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+    var taskSizeOccupancy = 1f
+    if (!isLandscape)
+        taskSizeOccupancy = 0.5f
+
 
     Column(
         modifier = modifier
@@ -71,7 +80,7 @@ fun DetailScreen(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .fillMaxHeight(0.5f)
+                .fillMaxHeight(taskSizeOccupancy)
                 .clip(RoundedCornerShape(20.dp))
                 .background(colorResource(R.color.background))
                 .padding(12.dp)

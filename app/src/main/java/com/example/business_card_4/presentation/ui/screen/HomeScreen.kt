@@ -140,7 +140,7 @@ private fun TaskItem(
                 color = colorResource(R.color.onSurface),
                 textDecoration = if (task.isCompleted)
                     TextDecoration.LineThrough
-                else null
+                else TextDecoration.None
             )
             Text(task.description, color = Color(0xFF8D8D8D), fontSize = 14.sp)
         }
